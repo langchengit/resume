@@ -60,6 +60,8 @@
 
 % Enable machine readability and ATS parsing for the generated PDF
 \pdfgentounicode=1
+% Adds invisible word spaces to the text layer so extracted words and fields never run together
+\pdfinterwordspaceon
 
 %-------------------------
 % Custom commands for easier formatting and item creation
@@ -82,6 +84,22 @@
 \textit{\small#3} & \textit{\small #4} \\
 \end{tabular*}\vspace{-7pt}
 }
+
+% Separator between two fields on one line. It prints as "|", but text
+% extraction reads it as a line break, so the fields stay separate when parsed.
+\newcommand{\fieldbreak}{\pdfliteral page {/Span <</ActualText <FEFF007C000A>>> BDC}$|$\pdfliteral page {EMC}}
+
+% One job in the Experience section. Prints as:
+%   Organization                 Dates
+%   Job title | Skills           Location
+%   \resumeJob{Organization}{Dates}{Job title}{Location}{Skills}
+\newcommand{\resumeJob}[5]{\resumeSubheading{#1}{#2}{#3 \fieldbreak{} #5}{#4}}
+
+% One project in the Projects section. Prints as:
+%   Project name                 Type or school
+%   Technologies                 Link or location
+%   \resumeProject{Project name}{Type or school}{Technologies}{Link or location}
+\newcommand{\resumeProject}[4]{\resumeSubheading{#1}{#2}{#3}{#4}}
 
 \newcommand{\resumeSubSubheading}[2]{
 \item
@@ -140,7 +158,7 @@
 \resumeSubHeadingListStart
 \resumeSubheading
 {University of Waterloo}{Sep 2026 -- Present}
-{Bachelor of Software Engineering (Honours, Co-op) $|$ President's Scholarship of Distinction (\$2,000)}{Waterloo, ON}
+{Bachelor of Software Engineering (Honours, Co-op) \fieldbreak{} President's Scholarship of Distinction (\$2,000)}{Waterloo, ON}
 \resumeSubHeadingListEnd
 
 % --------Projects-------------
@@ -148,27 +166,33 @@
 \resumeSubHeadingListStart
 
 % Leavy
-\resumeSubheading
-{Leavy: Calendar-Based Departure Alerts}{Personal Project}
-{TypeScript · React Native · Expo · Supabase · Google Maps \& Calendar APIs}{\faGithub\ \href{https://github.com/langchengit/leavy}{\underline{Mobile}}, \href{https://github.com/langchengit/leavy-web}{\underline{Web}} $|$ \href{https://leavy-web.vercel.app}{\underline{leavy-web.vercel.app}}}
+\resumeProject
+{Leavy: Calendar-Based Departure Alerts}
+{Personal Project}
+{TypeScript · React Native · Expo · Supabase · Google Maps \& Calendar APIs}
+{\faGithub\ \href{https://github.com/langchengit/leavy}{\underline{Mobile}}, \href{https://github.com/langchengit/leavy-web}{\underline{Web}} $|$ \href{https://leavy-web.vercel.app}{\underline{leavy-web.vercel.app}}}
 \resumeItemListStart
 \resumeItem{Built a mobile and web app that pairs calendars with live Google Maps travel times and a grace period to tell users when to leave, helping them stop arriving late}
 \resumeItem{Added Google and Apple sign-in with Supabase so preferences sync across phone and web, plus a no-account guest mode}
 \resumeItemListEnd
 
 % Autonomous Line-Following Vehicle
-\resumeSubheading
-{Autonomous Line-Following Vehicle}{University Hill Secondary School}
-{Arduino · C++ · Embedded Hardware}{\href{https://github.com/langchengit/engineering-car-project}{\underline{github.com/langchengit/engineering-car-project}}}
+\resumeProject
+{Autonomous Line-Following Vehicle}
+{University Hill Secondary School}
+{Arduino · C++ · Embedded Hardware}
+{\href{https://github.com/langchengit/engineering-car-project}{\underline{github.com/langchengit/engineering-car-project}}}
 \resumeItemListStart
 \resumeItem{Programmed an Arduino self-driving car to follow tape paths and avoid obstacles with IR and ultrasonic sensors, building my foundation in embedded hardware}
 \resumeItem{Controlled wheel speed and direction through a motor driver, and designed and soldered the full circuit}
 \resumeItemListEnd
 
 % Zoetrope
-\resumeSubheading
-{Zoetrope}{University Hill Secondary School}
-{Arduino · C++ · Fusion 360 · 3D Printing}{Vancouver, BC}
+\resumeProject
+{Zoetrope}
+{University Hill Secondary School}
+{Arduino · C++ · Fusion 360 · 3D Printing}
+{Vancouver, BC}
 \resumeItemListStart
 \resumeItem{Built a team zoetrope that flashes LEDs in sync with a spinning flywheel, making 3D printed frames look animated}
 \resumeItem{Slowed the flywheel and raised its torque by designing compound gears and 3D printing gears and stands}
@@ -182,9 +206,12 @@
 \resumeSubHeadingListStart
 
 % vsHacks
-\resumeSubheading
-{vsHacks ~ \normalfont\small\href{https://vshacks.com/}{\underline{vshacks.com}}}{Sept 2024 -- Present}
-{{Vice Chair} $|$ {Outreach, Web Development, GitHub, Event Operations}}{Vancouver, BC}
+\resumeJob
+{\href{https://vshacks.com/}{\underline{vsHacks}}}
+{Sept 2024 -- Present}
+{Vice Chair}
+{Vancouver, BC}
+{Outreach, Web Development, GitHub, Event Operations}
 \resumeItemListStart
 \resumeItem{Co-organized a two-day online high school hackathon that grew from \textbf{100+} (2025) to \textbf{400+} (2026) participants, running outreach and the Devpost portal}
 \resumeItem{Led sponsorship outreach to companies, raising \textbf{\$7K+} across both years}
@@ -193,18 +220,24 @@
 \resumeItemListEnd
 
 % Physineering Club
-\resumeSubheading
-{University Hill Secondary School Physineering Club}{Sept 2025 -- June 2026}
-{{President} $|$ {Physics, Engineering, Teaching, Competition Prep}}{Vancouver, BC}
+\resumeJob
+{University Hill Secondary School Physineering Club}
+{Sept 2025 -- June 2026}
+{President}
+{Vancouver, BC}
+{Physics, Engineering, Teaching, Competition Prep}
 \resumeItemListStart
 \resumeItem{Ran weekly physics and engineering lectures built on hands-on research, like taking apart a Pixel phone and projector}
 \resumeItem{Led teams at \textbf{3} competitions (FYKOS, Kwantlen Science Challenge, UBC Physics Olympics) through regular practice}
 \resumeItemListEnd
 
 % Learning Buddies Network
-\resumeSubheading
-{Learning Buddies Network}{Oct 2025 -- May 2026}
-{{Math Mentor (Volunteer)} $|$ {Mathematics, Tutoring, Communication, Lesson Planning}}{Remote}
+\resumeJob
+{Learning Buddies Network}
+{Oct 2025 -- May 2026}
+{Math Mentor (Volunteer)}
+{Remote}
+{Mathematics, Tutoring, Communication, Lesson Planning}
 \resumeItemListStart
 \resumeItem{Tutored an elementary student \textbf{twice a week}, improving subtraction, division, and word problems with planned lessons}
 \resumeItem{Introduced decimals, fractions, and variables early, adapting my explanations after lesson reviews with mentors}
